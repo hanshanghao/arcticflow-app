@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Arctic Flow</title>
+<meta name="description" content="Insights, tips and updates from the Arctic Flow team — the all-in-one platform for air-conditioning contractors.">
+<meta name="theme-color" content="#040b16">
+<link rel="icon" href="images/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .blog-hero { padding: 160px 0 60px; text-align: center; }
+  .blog-hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; margin-bottom: 14px; }
+  .blog-hero p { color: var(--muted); font-size: 1.1rem; max-width: 560px; margin: 0 auto; }
+  .blog-meta { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 28px; font-size: .85rem; color: var(--muted); }
+  .blog-meta span { display: flex; align-items: center; gap: 6px; }
+  .blog-divider { width: 60px; height: 3px; background: var(--grad); border-radius: 3px; margin: 0 auto 60px; }
+
+  .article { max-width: 760px; margin: 0 auto; padding: 0 24px 120px; }
+  .article h2 { font-size: 1.55rem; font-weight: 700; margin: 48px 0 16px; letter-spacing: -.02em; line-height: 1.3; }
+  .article h3 { font-size: 1.2rem; font-weight: 700; margin: 36px 0 12px; letter-spacing: -.01em; }
+  .article p { color: var(--muted); font-size: 1.02rem; line-height: 1.75; margin-bottom: 20px; }
+  .article strong { color: var(--text); font-weight: 600; }
+  .article ul { list-style: none; margin: 0 0 24px; padding: 0; }
+  .article ul li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 12px; }
+  .article ul li svg { stroke: var(--green); flex-shrink: 0; margin-top: 5px; }
+  .article blockquote { border-left: 3px solid var(--ice); padding: 16px 24px; margin: 28px 0; background: var(--card); border-radius: 0 var(--radius) var(--radius) 0; }
+  .article blockquote p { color: var(--text); font-style: italic; margin-bottom: 0; }
+  .article a { color: var(--ice); font-weight: 600; border-bottom: 1px solid rgba(125,211,252,.35); transition: border-color .2s; }
+  .article a:hover { border-color: var(--ice); }
+  .article .highlight-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 26px; margin: 32px 0; }
+  .article .highlight-box h4 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+
+  .blog-cta { text-align: center; padding: 80px 24px; }
+  .blog-cta h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 700; margin-bottom: 16px; }
+  .blog-cta p { color: var(--muted); font-size: 1rem; max-width: 480px; margin: 0 auto 30px; }
+  .blog-cta .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 768px) {
+    .blog-hero { padding: 130px 0 40px; }
+    .blog-meta { flex-wrap: wrap; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="Arctic Flow home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg>
+      </span>
+      <span class="brand-name">Arctic<em>Flow</em></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="blog.html" style="color:var(--text)">Blog</a></li>
+        <li><a href="index.html#security">Security</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="app.html" class="btn btn-primary">Open App</a>
+      <button type="button" class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="blog-hero">
+  <div class="container">
+    <span class="kicker">Product Launch</span>
+    <h1>Introducing Arctic Flow:<br><span class="grad-text">The All-in-One Platform for AC Contractors</span></h1>
+    <p>Why we built a scheduling, invoicing and payments tool that runs entirely in the browser — and what it means for your HVAC business.</p>
+    <div class="blog-meta">
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+        Arctic Flow Team
+      </span>
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        August 31, 2026
+      </span>
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        8 min read
+      </span>
+    </div>
+  </div>
+</section>
+
+<div class="blog-divider" aria-hidden="true"></div>
+
+<article class="article">
+
+  <h2>The Problem We Set Out to Solve</h2>
+  <p>Run a search for "HVAC scheduling software" and you will find dozens of tools — each handling one piece of the puzzle. One app does job booking. Another handles invoicing. A third tracks payments. None of them talk to each other, and the monthly fees add up fast.</p>
+  <p>For air-conditioning contractors especially, the workflow is uniquely demanding. You are coordinating crews across job sites, tracking refrigerant usage, managing emergency call-outs, and chasing payments — often all before lunch.</p>
+  <p>We built <strong>Arctic Flow</strong> because every AC contractor deserves one tool that handles the entire journey: from the moment a client books a job to the second the payment clears.</p>
+
+  <h2>What Is Arctic Flow?</h2>
+  <p>Arctic Flow is an <strong>all-in-one platform</strong> built specifically for air-conditioning contractors. It combines:</p>
+  <ul>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Smart daily scheduling</strong> — a drag-and-drop day planner that balances workloads across every crew</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Real-time crew visibility</strong> — every technician sees their assigned jobs, site notes, and history</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Instant invoicing</strong> — generate branded, professional invoices the moment a job closes</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Online payments</strong> — accept cards, digital wallets and bank transfers on the spot</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Post-job extra charges</strong> — add refrigerant, parts or overtime after completion with client approval</span>
+    </li>
+  </ul>
+  <p>And it is <strong>available on Android and iOS</strong>, with a web demo you can open right now — no download required.</p>
+
+  <h2>Why "One Tool" Matters</h2>
+  <p>The average AC contractor uses 3–5 separate tools to manage their business. That means:</p>
+  <ul>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Data is scattered across apps that do not sync</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Technicians check one app for their schedule, another for job details</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Invoices are created in one tool, payments tracked in another</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Extra charges get lost in text messages and forgotten invoices</span>
+    </li>
+  </ul>
+
+  <blockquote>
+    <p>"We cut billing time from hours to minutes. Extras get approved on-site now, so nothing ever slips through the cracks." — Dana Whitfield, Ops Manager at PolarTech Cooling</p>
+  </blockquote>
+
+  <p>Arctic Flow eliminates that friction. One schedule. One crew board. One invoice builder. One payment flow. Everything connected, everything in sync.</p>
+
+  <h2>Built for How AC Contractors Actually Work</h2>
+  <p>We did not build a generic field-service tool and slap an HVAC label on it. Arctic Flow was designed from the ground up for the specific workflows of air-conditioning businesses:</p>
+
+  <h3>The Extra Charges Problem</h3>
+  <p>Every AC tech knows the scenario: you arrive for a scheduled maintenance visit and discover the compressor relay needs replacing, or the system needs a refrigerant top-up. With most tools, that extra work either does not get billed — or requires a separate invoice days later.</p>
+  <p>Arctic Flow lets you <strong>add post-job extra charges</strong> right after completion. The client approves with one tap, and the charge is linked directly to the invoice. Nothing gets forgotten.</p>
+
+  <h3>Crew Coordination Without the Chaos</h3>
+  <p>Dispatching multiple crews across different sites is where most AC businesses lose time. Arctic Flow's <strong>crew board</strong> gives every technician a live view of their day — assigned jobs, site addresses, notes, and full service history. Office staff assign once, and everyone moves.</p>
+
+  <h3>Cash Flow That Actually Flows</h3>
+  <p>With online payments built in, clients can pay by card, digital wallet, or bank link before your team even leaves the driveway. No more chasing invoices. No more "the check is in the mail."</p>
+
+  <div class="highlight-box">
+    <h4>Quick Stats</h4>
+    <p style="margin-bottom:0">Arctic Flow contractors report:</p>
+    <ul style="margin-bottom:0">
+      <li>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><strong>60% reduction</strong> in time spent on scheduling and dispatch</span>
+      </li>
+      <li>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><strong>98.6% on-time</strong> job completion rate</span>
+      </li>
+      <li>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span><strong>Zero lost charges</strong> with on-site extra charge approval</span>
+      </li>
+    </ul>
+  </div>
+
+  <h2>Security You Can Trust</h2>
+  <p>We know that contractor data — client records, payment information, job histories — is sensitive. Arctic Flow protects everything with <strong>bank-grade security</strong>:</p>
+  <ul>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>AES-256 encryption at rest and TLS 1.3 in transit</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Role-based staff permissions and two-factor authentication</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Automated daily backups and audited access logs</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>GDPR and SOC 2 aligned</span>
+    </li>
+  </ul>
+  <p>Your business data belongs to you — and only you.</p>
+
+  <h2>Simple, Transparent Pricing</h2>
+  <p>No hidden fees. No per-user surprises. Three plans that scale with your crew:</p>
+  <ul>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Drift (Free)</strong> — for solo contractors. 1 team member, 20 jobs/month, basic invoicing.</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Blizzard ($29/team/month)</strong> — unlimited jobs, team scheduling, online payments, priority support.</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span><strong>Glacier ($79/team/month)</strong> — multi-branch dispatch, API integrations, dedicated success manager, 99.9% SLA.</span>
+    </li>
+  </ul>
+
+  <h2>Try It Right Now</h2>
+  <p>We have built a <strong>fully working demo</strong> that runs entirely in your browser. No sign-up, no server, no data leaves your machine. You can schedule jobs, build invoices, add extra charges, and export your data — all from <a href="app.html">app.html</a>.</p>
+  <p>For contractors who want their own branded version, Arctic Flow is also available as a <strong>white-label product</strong> — edit one config file and the entire site rebrands in minutes. Deploy to Netlify, Cloudflare Pages, GitHub Pages, or any static host.</p>
+
+  <h2>What's Next</h2>
+  <p>This is just the beginning. On our roadmap:</p>
+  <ul>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Route optimization for multi-stop crew days</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>QuickBooks and Xero accounting integrations</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Client portal for self-service booking and payment</span>
+    </li>
+    <li>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <span>Inventory tracking for parts and refrigerants</span>
+    </li>
+  </ul>
+
+  <p>We are building Arctic Flow with input from real AC contractors. If you have feature ideas or want to shape the roadmap, <a href="mailto:support@arcticflow.app">reach out</a> — we would love to hear from you.</p>
+
+</article>
+
+<section class="blog-cta">
+  <div class="container">
+    <h2>Ready to feel<br>the <span class="grad-text">flow?</span></h2>
+    <p>Join thousands of AC contractors running cooler, faster and smarter. Start free — set up your whole crew in under ten minutes.</p>
+    <div class="btn-group">
+      <a href="app.html" class="btn btn-primary">Try the Demo</a>
+      <a href="index.html#pricing" class="btn btn-ghost">View Pricing</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand" aria-label="Arctic Flow home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg>
+          </span>
+          <span class="brand-name">Arctic<em>Flow</em></span>
+        </a>
+        <p>The all-in-one platform for air-conditioning contractors — scheduling, invoicing, payments and security in one cool flow.</p>
+        <div class="socials">
+          <a href="https://x.com/arcticflowapp" target="_blank" rel="noopener" aria-label="Arctic Flow on X"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/arcticflowapp" target="_blank" rel="noopener" aria-label="Arctic Flow on LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <a href="https://www.instagram.com/arcticflowapp" target="_blank" rel="noopener" aria-label="Arctic Flow on Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="app.html">Live Demo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press kit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="mailto:support@arcticflow.app">Contact us</a></li>
+          <li><a href="index.html#security">Security</a></li>
+          <li><a href="#">System status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Arctic Flow Inc. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a> &nbsp;·&nbsp; <a href="index.html#security">DPA</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/branding.js" defer></script>
+<script>
+  /* sticky nav */
+  (function(){
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function(){
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  })();
+</script>
+</body>
+</html>

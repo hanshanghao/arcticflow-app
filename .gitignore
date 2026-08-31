@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+.idea/
+.vscode/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+screenshots/
+preview-standalone.html
+.env
+.env.local

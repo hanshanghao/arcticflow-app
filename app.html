@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Arctic Flow</title>
+<meta name="description" content="Arctic Flow app — schedule jobs, coordinate your crew, create invoices and track payments. Data stays in your browser.">
+<meta name="theme-color" content="#040b16">
+<link rel="icon" href="images/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="app-body">
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header class="appbar">
+  <div class="container appbar-inner">
+    <a href="index.html" class="brand" aria-label="Home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6L4 18"></path></svg>
+      </span>
+      <span class="brand-name">Arctic<em>Flow</em></span>
+    </a>
+    <nav class="app-tabs" id="appTabs" aria-label="App sections">
+      <button class="app-tab active" data-view="schedule" type="button">Schedule</button>
+      <button class="app-tab" data-view="jobs" type="button">Jobs</button>
+      <button class="app-tab" data-view="invoices" type="button">Invoices</button>
+      <button class="app-tab" data-view="expenses" type="button">Extras</button>
+      <button class="app-tab" data-view="settings" type="button">Settings</button>
+    </nav>
+    <div class="appbar-right">
+      <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">Export</button>
+      <a href="index.html" class="btn btn-primary btn-sm">Back to site</a>
+    </div>
+  </div>
+</header>
+
+<div class="demo-banner" id="demoBanner" role="status">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="16" r="2"></circle><path d="M7 11V7a5 5 0 0110 0"></path></svg>
+  <span><strong>Demo mode</strong> — this is a working sample. Data is stored only in your browser (no server). Use <b>Settings → Reset demo data</b> to restore the example jobs &amp; invoices.</span>
+  <button class="demo-banner-close" id="demoBannerClose" type="button" aria-label="Dismiss">Dismiss</button>
+</div>
+
+<main class="container app-main">
+
+  <!-- ===================== SCHEDULE ===================== -->
+  <section class="app-view active" data-view-panel="schedule">
+    <div class="app-head-row">
+      <div>
+        <h1 class="app-h1">Today's Schedule</h1>
+        <p class="app-sub" id="scheduleDate"></p>
+      </div>
+      <button class="btn btn-primary" id="scheduleAddJob" type="button">+ New job</button>
+    </div>
+    <div class="schedule-board" id="scheduleBoard"></div>
+  </section>
+
+  <!-- ===================== JOBS ===================== -->
+  <section class="app-view" data-view-panel="jobs">
+    <div class="app-head-row">
+      <div>
+        <h1 class="app-h1">Jobs</h1>
+        <p class="app-sub">Book, dispatch and track every job.</p>
+      </div>
+      <button class="btn btn-primary" id="jobsAdd" type="button">+ New job</button>
+    </div>
+    <div class="jobs-list" id="jobsList"></div>
+  </section>
+
+  <!-- ===================== INVOICES ===================== -->
+  <section class="app-view" data-view-panel="invoices">
+    <div class="app-head-row">
+      <div>
+        <h1 class="app-h1">Invoices</h1>
+        <p class="app-sub">Create invoices, add extras, collect payment.</p>
+      </div>
+      <button class="btn btn-primary" id="invoiceNew" type="button">+ New invoice</button>
+    </div>
+    <div class="invoice-list" id="invoiceList"></div>
+  </section>
+
+  <!-- ===================== EXPENSES / EXTRAS ===================== -->
+  <section class="app-view" data-view-panel="expenses">
+    <div class="app-head-row">
+      <div>
+        <h1 class="app-h1">Extras</h1>
+        <p class="app-sub">Post-job extra charges, tracked and invoiced.</p>
+      </div>
+      <button class="btn btn-primary" id="expenseAdd" type="button">+ Add extra</button>
+    </div>
+    <div class="expense-list" id="expenseList"></div>
+  </section>
+
+  <!-- ===================== SETTINGS ===================== -->
+  <section class="app-view" data-view-panel="settings">
+    <div class="app-head-row">
+      <div>
+        <h1 class="app-h1">Settings</h1>
+        <p class="app-sub">Manage your data and demo content.</p>
+      </div>
+    </div>
+    <div class="settings-card card">
+      <h3>Your data lives in this browser</h3>
+      <p class="muted">This white-label demo stores everything locally in <code>localStorage</code>. Nothing leaves your machine — there is no server.</p>
+      <div class="settings-actions">
+        <button class="btn btn-ghost" id="exportBtn2" type="button">Export JSON</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset demo data</button>
+        <button class="btn btn-ghost btn-danger" id="clearAllBtn" type="button">Clear all data</button>
+      </div>
+      <p class="muted" style="margin-top:14px;font-size:.82rem"><strong style="color:var(--text)">Clear all data</strong> removes every job, invoice and extra and leaves an empty account. Use <strong style="color:var(--text)">Reset demo data</strong> to restore the sample entries.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">New job</h3>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/branding.js"></script>
+<script src="js/app.js"></script>
+
+</body></html>
